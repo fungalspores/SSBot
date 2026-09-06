@@ -43,10 +43,10 @@ aarch64-none-elf-g++ $LDFLAGS \
     -o build/ssbot.elf
 
 echo "Creating NACP..."
-nacptool --create "SSBot" "fungalspores" "2.0" build/ssbot.nacp
+nacptool --create "SSBot" "fungalspores" "2.2" build/ssbot.nacp
 
 echo "Packing NRO..."
-elf2nro build/ssbot.elf ssbot.nro --icon=icon.jpg --nacp=build/ssbot.nacp
+elf2nro build/ssbot.elf ssbot.nro --icon=icon.jpg --nacp=build/ssbot.nacp --romfsdir=romfs
 
 echo ""
 echo "Done! ssbot.nro — $(du -h ssbot.nro | cut -f1)"
